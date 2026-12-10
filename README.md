@@ -8,6 +8,21 @@ Universal auf demselben Origin kollidiert. Login bleibt aus (Platzhalter). Kein 
 Tore vor jedem Push auf main: `./build.sh`, `./scripts/check.sh`, `./scripts/gate-kids.sh`, `./run-tests.sh _site --skip-links vendor`,
 Browser-Tests lokal (`tests/v7/*.browser.cjs`, `tests/v7/browser.test.cjs`, `tests/kids/*.browser.cjs`). Push nur per Fast-Forward.
 
+## Kids-Spiel (Branch `kids-features`)
+- **Wesen-Freunde:** 12 eigene, im Code gezeichnete Wesen (je 3 pro Element). Erde: Moosi, Kiesel, Wurzelwicht · Wasser: Tröpfli, Blubbi, Muschelchen ·
+  Feuer: Funki, Glutschnecke, Kerzli · Luft: Flaumi, Wirbelchen, Wolki. Ab Stufe 4 große Form (Moosbär, Kieselkönig, Wurzelriese, Wellenwal,
+  Blubberflosse, Perlenmuschel, Flammfuchs, Lavaschnecke, Laternchen, Federwolke, Wirbelwind, Regenbogenwolki).
+- **Begegnung:** in beiden Welten 14 Wesen (2 nah am Start). Gelber Knopf „Hallo, …!“ (oder F/Leertaste).
+- **Freundschaftskreis:** Ring schrumpft, im hellen Band tippen; 3 Treffer aus 5 → Freund im **Sammelbuch** (Taste B).
+- **Spiel-Duell:** freundlich, rundenbasiert (Element-Trick, Kitzeln, Fröhlicher Tanz). Wer keine Puste hat, ist **müde und ruht sich aus**.
+  Nach einem gewonnenen Spiel-Duell wird der Freundschaftskreis leichter. Erfahrung → Stufen → Entwicklung.
+- **Mitnehmen:** ein Wesen-Freund läuft mit der Spielerfigur mit (Siva bleibt die Begleiterin).
+- **Stationen** (leuchtend, nah am Start): Malstation (Farben, Pinsel, Radierer, Stempel, Galerie, „Male dein eigenes Wesen“ → Karte im Sammelbuch),
+  Ausmalbilder (Füllen), Wesen-Memory, Sternenfangen, Punkt zu Punkt. Maus und Touch.
+- Töne werden im Browser erzeugt (WebAudio, keine Dateien), erst nach der ersten Berührung; Schalter „Ton an/aus“.
+- `?lite=1`: Canvas mit Pixeldichte 1 für schwächere Handys.
+- Kein Freitext in den Kids-Teilen; Namen für eigene Wesen aus Bausteinen. Alles bleibt im Browser (localStorage, Präfix `ukids_`).
+
 ---
 
 ## V7-Grundlage

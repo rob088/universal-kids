@@ -5,7 +5,7 @@
 //  - icons/, assets/ (Schrift), og.png: Cache zuerst (ändern sich praktisch nie)
 //  - index.html, main.js und alles andere: Netz zuerst, Cache als Offline-Reserve
 const PREFIX = 'universal-kids-';
-const CACHE = 'universal-kids-1';
+const CACHE = 'universal-kids-2';
 const FILES = ['./', './index.html', './main.js', './manifest.webmanifest', './assets/fonts/philosopher-400.woff2', './assets/fonts/philosopher-700.woff2',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 

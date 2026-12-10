@@ -8,3 +8,7 @@
 
 Keine Assets, Namen oder Grafiken aus fremden Spielen, Filmen, Comics oder Serien. Keine KI-generierten Figuren, keine CC-BY-Bestandteile.
 Die Figuren sind Spielfiguren; die Figurennamen sind von Robin freigegeben.
+
+
+## Universal Kids
+Alle Wesen, Stationen, Ausmalbilder und Spiele sind im Code gezeichnet (Canvas2D). Töne werden zur Laufzeit erzeugt (WebAudio), keine Klangdateien. Keine fremden Grafiken, keine KI-Bilder.

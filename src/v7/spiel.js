@@ -83,7 +83,7 @@ export function createSpiel(canvas, o = {}) {
 
   // ---------- Größe ----------
   api.groesse = () => {
-    dpr = Math.min(2, window.devicePixelRatio || 1); breite = canvas.clientWidth; hoehe = canvas.clientHeight;
+    dpr = o.lite ? 1 : Math.min(2, window.devicePixelRatio || 1); /* ?lite=1: weniger Pixel */ breite = canvas.clientWidth; hoehe = canvas.clientHeight;
     canvas.width = Math.round(breite * dpr); canvas.height = Math.round(hoehe * dpr);
     const kurz = Math.min(breite, hoehe);
     zoom = Math.max(0.78, Math.min(2.2, kurz / (12.5 * T)));
@@ -226,6 +226,7 @@ export function createSpiel(canvas, o = {}) {
     eff.update(dt);
     // Nähe zu Gesprächspartnern
     api.naechster = naechster();
+    if (api.nachUpdate) api.nachUpdate(dt); // Universal Kids
   };
   function naechster() {
     let best = null, bd = 1.8 * T;
@@ -288,6 +289,7 @@ export function createSpiel(canvas, o = {}) {
     for (const m of monster) if (!m.tot && sicht(m.x, m.y)) l.push({ y: m.y, mon: m });
     l.push({ y: spieler.y, ent: spieler, art: spieler.art });
     for (const s of eff.sortierbar()) l.push(s);
+    if (api.zusatz) for (const s of api.zusatz(sicht)) l.push(s); // Universal Kids: Wesen, Stationen, Wesen-Freund
     l.sort((a, b) => a.y - b.y);
     for (const it of l) {
       if (it.zeichne) { it.zeichne(ctx); continue; }

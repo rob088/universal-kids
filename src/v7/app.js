@@ -13,6 +13,7 @@ import { createGelaende, createObjektBilder } from './kulisse.js';
 import { createSpielstand, lokalerAdapter, konfliktDialog } from '../save/index.js';
 import { SCHLUESSEL } from '../save/start.js';
 import { createVoice } from '../net/voice/index.js';
+import { createKids } from '../kids/kids.js';
 import CS from '../dialogues/data/character-select.json' with { type: 'json' };
 
 const WELTEN = [
@@ -40,7 +41,8 @@ export function starteV7() {
   const merke = (welt, figur) => { try { localStorage.setItem(SCHLUESSEL.welt, welt === 'moderne' ? 'erde' : welt); localStorage.setItem(SCHLUESSEL.figur, figur); } catch (_) { /* gesperrt */ } events.emit('welt:wandel', { welt }); };
 
   const sicher = (() => { try { const k = '__v7probe'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return localStorage; } catch (_) { return null; } })();
-  const spiel = createSpiel(canvas, { speicher: sicher });
+  const lite = params.get('lite') === '1';
+  const spiel = createSpiel(canvas, { speicher: sicher, lite });
   const ein = createEingabe(window);
   const flaeche = h('div', 'v7-flaeche'); root.appendChild(flaeche); ein.flaeche(flaeche);
   root.appendChild(h('div', 'v7-rahmen'));
@@ -56,7 +58,7 @@ export function starteV7() {
   const elBox = h('div', 'v7-elemente'); hud.appendChild(elBox);
   const reden = h('button', 'v7-knopf v7-reden', 'Reden'); reden.type = 'button'; reden.hidden = true; hud.appendChild(reden);
   if (geraet === 'handy') document.body.classList.add('v7-touch');
-  const hilfe = h('div', 'v7-hilfe', geraet === 'handy' ? 'Links ziehen: laufen · Knöpfe: Element und Reden' : 'WASD/Pfeile: laufen · 1–4: Element · E: reden'); hud.appendChild(hilfe);
+  const hilfe = h('div', 'v7-hilfe', geraet === 'handy' ? 'Links ziehen: laufen · Gelber Knopf: spielen' : 'WASD/Pfeile: laufen · 1–4: Element · E: reden · F: spielen · B: Sammelbuch'); hud.appendChild(hilfe);
   // Erkunden: Mini-Karte, Zähler, Gruppe, Hinweis bei Entdeckungen (V7-Ausbau)
   const mini = h('button', 'v7-mini', '<canvas></canvas><span class="v7-zaehler"></span>'); mini.type = 'button'; mini.setAttribute('aria-label', 'Karte öffnen (M)'); hud.appendChild(mini);
   const gruppeEl = h('div', 'v7-gruppe'); hud.appendChild(gruppeEl);
@@ -146,12 +148,18 @@ export function starteV7() {
     chatF.zu(); setTimeout(() => { spiel.ladeWelt(ziel, 'anleger'); zeigeZaehler(); stand.aendern({ welt: ziel }); merke(ziel, spiel.figur); wechsel.classList.remove('zu'); }, 480);
   }
 
+  // ---------- Universal Kids: Wesen-Freunde, Sammelbuch, Spiel-Duelle, Stationen ----------
+  const kids = createKids({ root, hud, spiel, ein, speicher: sicher, lite, onPause: (an) => {
+    if (an) { blase.zu(); chatF.zu(); karteZu(); ein.loslassen(); ein.an = false; spiel.pausiert = true; spiel.hinweisAus = true; }
+    else { spiel.pausiert = false; spiel.hinweisAus = false; ein.an = true; }
+  } });
+
   // ---------- Sprechtaste (aus, bis voice.json eingeschaltet ist) ----------
   createVoice({ events: { emit() {} }, input: { get enabled() { return ein.an; } } }, { kanal: { send() {} } });
 
   // ---------- Startbildschirme ----------
   const wWahl = h('div', 'v7-start v7-raster'); wWahl.style.setProperty('--c', '#4aa6e0');
-  wWahl.innerHTML = '<h1 class="v7-held">Welt wählen</h1><div class="v7-welten"></div>';
+  wWahl.innerHTML = '<div class="k-logo v7-held">Universal Kids</div><h1 class="v7-held">Welt wählen</h1><p class="v7-unter">Finde Wesen-Freunde und spiele an den leuchtenden Stationen!</p><div class="v7-welten"></div>';
   const fWahl = h('div', 'v7-start v7-raster'); fWahl.style.setProperty('--c', '#ffcf3f'); fWahl.hidden = true;
   fWahl.innerHTML = `<h1 class="v7-held">${CS.ui.titel}</h1><p class="v7-unter">${CS.ui.frage}</p><div class="v7-karten"></div><div class="v7-start-fuss"><button type="button" class="v7-knopf" data-a="zurueck">Welt</button><button type="button" class="v7-knopf v7-los" data-a="los" disabled>${CS.ui.bestaetigen}</button></div>`;
   root.append(wWahl, fWahl);
@@ -231,6 +239,7 @@ export function starteV7() {
   if ('serviceWorker' in navigator && !params.has('test') && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 
   if (params.has('test')) {
+    window.__kids = kids.test;
     window.__v7 = { spiel, blase, stand, ein,
       zustand: () => ({ welt: spiel.welt && spiel.welt.id, figur: spiel.figur, x: spiel.spieler.x / T, y: spiel.spieler.y / T, fps: spiel.fps, log: spiel.log.slice(),
         objekte: spiel.welt ? spiel.welt.obj.map((o) => ({ id: o.id, art: o.art, zustand: o.zustand, x: o.x / T, y: o.y / T })) : [],

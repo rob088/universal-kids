@@ -32,6 +32,9 @@ jobs:
       # Manifest, Service Worker (versionierter Cache), keine absoluten Pfade.
       - name: Prüfungen (scripts/check.sh)
         run: ./scripts/check.sh
+      # Universal Kids: node --check, Sperrnamen, Fremdmarken, Geheimnisse, noindex/robots, Login aus, keine externen Adressen
+      - name: Kids-Tor (scripts/gate-kids.sh)
+        run: ./scripts/gate-kids.sh
       - name: Statische Seite nach _site kopieren
         run: |
           mkdir -p _site
