@@ -1,0 +1,8 @@
+_site/
+node_modules/
+*.log
+_pw/
+screenshots-test/
+vorschau/
+screenshots/raw/
+tests/v6/ergebnis/

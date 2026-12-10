@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "id": "v5-ankunft-erde",
+  "speaker": "Kapitän",
+  "world": "erde",
+  "start": "an_land",
+  "nodes": {
+    "an_land": {
+      "text": "Zuhause. Das Dorf, der Rauch, der Wald. Gut, wieder festen Boden unter den Füßen zu haben, nach all dem Nebel.",
+      "options": [
+        {
+          "text": "Danke für die Fahrt.",
+          "next": "abschied"
+        },
+        {
+          "text": "Fahren wir wieder?",
+          "next": "wieder"
+        }
+      ]
+    },
+    "wieder": {
+      "text": "Jederzeit. Das Schiff liegt am Anleger. Sprich mich dort an.",
+      "options": [
+        {
+          "text": "Bis bald.",
+          "close": true
+        },
+        {
+          "text": "Wer fährt dann mit?",
+          "next": "crew"
+        }
+      ]
+    },
+    "abschied": {
+      "route": [
+        {
+          "when": {
+            "figure": "simon"
+          },
+          "goto": "abschied__freunde"
+        },
+        {
+          "goto": "simon_abschied_dabei"
+        }
+      ]
+    },
+    "crew": {
+      "route": [
+        {
+          "when": {
+            "figure": "simon"
+          },
+          "goto": "crew__freunde"
+        },
+        {
+          "goto": "simon_crew_dabei"
+        }
+      ]
+    },
+    "simon_crew_dabei": {
+      "text": "Simon wartet am Wasser beim Anleger.",
+      "options": [
+        {
+          "text": "Simon fragen",
+          "next": "simon_heim"
+        }
+      ]
+    },
+    "abschied__doris_robinhood_christine": {
+      "text": "",
+      "options": [
+        {
+          "text": "Bis bald!",
+          "close": true
+        },
+        {
+          "text": "Fahren wir wieder?",
+          "next": "wieder"
+        }
+      ]
+    },
+    "abschied__robinhood_christine_siva": {
+      "text": "Robin Hood, Christine Fee und Siva winken dir zu. Du hast den Nebel durchfahren, das kann nicht jeder.",
+      "options": [
+        {
+          "text": "Bis bald!",
+          "close": true
+        },
+        {
+          "text": "Fahren wir wieder?",
+          "next": "wieder"
+        }
+      ]
+    },
+    "abschied__doris_christine_siva": {
+      "text": "Doris, Christine Fee und Siva winken dir zu. Du hast den Nebel durchfahren, das kann nicht jeder.",
+      "options": [
+        {
+          "text": "Bis bald!",
+          "close": true
+        },
+        {
+          "text": "Fahren wir wieder?",
+          "next": "wieder"
+        }
+      ]
+    },
+    "abschied__doris_robinhood_siva": {
+      "text": "Doris, Robin Hood und Siva winken dir zu. Du hast den Nebel durchfahren, das kann nicht jeder.",
+      "options": [
+        {
+          "text": "Bis bald!",
+          "close": true
+        },
+        {
+          "text": "Fahren wir wieder?",
+          "next": "wieder"
+        }
+      ]
+    },
+    "abschied__freunde": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "abschied__robinhood_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "robinhood"
+          },
+          "goto": "abschied__doris_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "christine"
+          },
+          "goto": "abschied__doris_robinhood_siva"
+        },
+        {
+          "when": {
+            "figure": "siva"
+          },
+          "goto": "abschied__doris_robinhood_christine"
+        },
+        {
+          "goto": "abschied__doris_robinhood_christine"
+        }
+      ]
+    },
+    "simon_abschied_dabei": {
+      "text": "Simon steht am Ufer und schaut aufs Wasser.",
+      "options": [
+        {
+          "text": "Simon fragen",
+          "next": "simon_heim"
+        },
+        {
+          "text": "Zum Abschied",
+          "next": "abschied__freunde"
+        }
+      ]
+    },
+    "crew__doris_robinhood_christine": {
+      "text": "",
+      "options": [
+        {
+          "text": "Gut.",
+          "close": true
+        },
+        {
+          "text": "Bis bald.",
+          "close": true
+        }
+      ]
+    },
+    "crew__robinhood_christine_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Gut.",
+          "close": true
+        },
+        {
+          "text": "Bis bald.",
+          "close": true
+        }
+      ]
+    },
+    "crew__doris_christine_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Gut.",
+          "close": true
+        },
+        {
+          "text": "Bis bald.",
+          "close": true
+        }
+      ]
+    },
+    "crew__doris_robinhood_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Gut.",
+          "close": true
+        },
+        {
+          "text": "Bis bald.",
+          "close": true
+        }
+      ]
+    },
+    "crew__freunde": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "crew__robinhood_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "robinhood"
+          },
+          "goto": "crew__doris_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "christine"
+          },
+          "goto": "crew__doris_robinhood_siva"
+        },
+        {
+          "when": {
+            "figure": "siva"
+          },
+          "goto": "crew__doris_robinhood_christine"
+        },
+        {
+          "goto": "crew__doris_robinhood_christine"
+        }
+      ]
+    },
+    "simon_heim": {
+      "speaker": "Simon",
+      "text": "Das Wasser hat uns hin- und zurückgetragen. Es kennt den Weg, auch wenn wir ihn vergessen.",
+      "options": [
+        {
+          "text": "Danke, Simon.",
+          "close": true
+        },
+        {
+          "text": "Bis bald.",
+          "close": true
+        }
+      ]
+    }
+  }
+}

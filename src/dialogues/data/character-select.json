@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "speicher": "universal-character-1",
+  "ui": {
+    "titel": "Figur wählen",
+    "frage": "Wer bist du?",
+    "einleitung": "Wähle deine Figur für die Reise.",
+    "wechseln": "Mit C wechseln",
+    "wechselnLang": "Du kannst deine Figur später jederzeit mit C wechseln.",
+    "bestaetigen": "Bestätigen",
+    "abbrechen": "Abbrechen",
+    "schliessen": "Schließen",
+    "gewaehlt": "Gewählt",
+    "auswaehlen": "Auswählen",
+    "staerken": "Stärken",
+    "nichtWaehlbar": "Noch nicht wählbar",
+    "vorherige": "Vorherige Figur",
+    "naechste": "Nächste Figur",
+    "tastenHinweis": "Pfeiltasten wählen · Enter bestätigen · Esc schließen",
+    "touchHinweis": "Tippe auf eine Figur, dann auf „Bestätigen“.",
+    "gewechselt": "Du spielst jetzt als {name}."
+  },
+  "figuren": [
+    {
+      "id": "doris",
+      "enabled": true,
+      "name": "Doris",
+      "titel": "Späherin",
+      "tagline": "Späherin.",
+      "beschreibung": "Doris ist Späherin. Sie bändigt Erde und Wasser.",
+      "staerken": [
+        "Elemente Erde und Wasser"
+      ]
+    },
+    {
+      "id": "robinhood",
+      "enabled": true,
+      "name": "Robin Hood",
+      "titel": "Jäger",
+      "tagline": "Jäger mit Kapuze und Bogen.",
+      "beschreibung": "Robin Hood trägt Kapuze und Bogen. Er ist ein geübter Jäger und auf der Erde mit dem Bogen unterwegs. Sein Element ist Luft.",
+      "staerken": [
+        "Jagt mit dem Bogen",
+        "Element Luft"
+      ]
+    },
+    {
+      "id": "simon",
+      "enabled": true,
+      "name": "Simon",
+      "titel": "",
+      "tagline": "",
+      "beschreibung": "Simon kennt das Wasser, den Hafen und das Schiff und ist dort immer dabei.",
+      "staerken": [
+        "Elemente Luft und Feuer"
+      ]
+    },
+    {
+      "id": "christine",
+      "enabled": true,
+      "name": "Christine Fee",
+      "titel": "",
+      "tagline": "Helle Fee mit Flügeln und Lichtstab.",
+      "beschreibung": "Christine Fee hat langes Haar, Flügel und einen Lichtstab. Ihr Blick ist klar wie Quellwasser. Sie bändigt Erde auf Stufe 1.",
+      "staerken": [
+        "Element Erde, Stufe 1",
+        "Lichtstab und Flügel"
+      ]
+    },
+    {
+      "id": "magiceric",
+      "enabled": true,
+      "name": "Magic Eric",
+      "titel": "",
+      "tagline": "Ruhiger Magier mit Eisstab und dunkler Kutte.",
+      "beschreibung": "Magic Eric trägt eine dunkle Kapuzen-Kutte und einen Eisstab. Er ist ruhig und still. Er bändigt Erde auf Stufe 1.",
+      "staerken": [
+        "Element Erde, Stufe 1",
+        "Eisstab"
+      ]
+    },
+    {
+      "id": "maya",
+      "enabled": true,
+      "name": "Maya",
+      "titel": "Herrin der vier Elemente",
+      "tagline": "Lernt alle vier Elemente über ihre Chakren.",
+      "beschreibung": "Maya ist ein fröhliches Mädchen im Kleid. An sieben Chakra-Orten lernt sie Erde, Wasser, Feuer und Luft. Sie reist mit ihrer Katze.",
+      "staerken": [
+        "Elemente Erde, Wasser, Feuer und Luft über die Chakren"
+      ]
+    },
+    {
+      "id": "siva",
+      "enabled": false,
+      "name": "Siva",
+      "titel": "Im Business-Look",
+      "tagline": "Schwarzes Business-Hemd, schwarze Hose.",
+      "beschreibung": "Siva trägt ein schwarzes Business-Hemd und eine schwarze Hose. Im Spiel ist Siva die Figur fürs Verhandeln: am Marktstand und beim Händler.",
+      "staerken": [
+        "Business-Look: schwarzes Hemd, schwarze Hose",
+        "Spielrolle: Handel und Verhandeln",
+        "Element Erde, Stufe 1"
+      ],
+      "offen": "[OFFEN: Siva ist ausgeblendet (Robin, 10.12.2026); Schalter in src/v6/figuren.json karten.liste waehlbar]"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "id": "v5-ueberfahrt-antike",
+  "speaker": "Kapitän",
+  "start": "ablegen",
+  "nodes": {
+    "ablegen": {
+      "text": "Leinen los! Das Schiff gleitet aus der Bucht, das Segel bläht sich. Hinter uns wird das Dorf klein wie ein Spielzeug.",
+      "options": [
+        {
+          "text": "Wer ist alles an Bord?",
+          "next": "bord"
+        },
+        {
+          "text": "Ich schaue aufs Meer.",
+          "next": "meer"
+        }
+      ]
+    },
+    "meer": {
+      "speaker": "Bordbuch",
+      "text": "Die Wellen sind ruhig und glänzen wie geschliffenes Glas. Möwen folgen dem Schiff, dann werden sie weniger. Am Horizont liegt ein heller Streifen: der Nebel.",
+      "options": [
+        {
+          "text": "Wer ist an Bord?",
+          "next": "bord"
+        },
+        {
+          "text": "Auf den Nebel zu.",
+          "next": "nebel_vor"
+        }
+      ]
+    },
+    "bord2": {
+      "text": "Nebel voraus! Die Segel sind gerefft, das Holz knarrt. Willst du noch jemanden sprechen?",
+      "options": [
+        {
+          "text": "Ja, noch einmal.",
+          "next": "bord"
+        },
+        {
+          "text": "Durch den Nebel!",
+          "next": "nebel_vor"
+        }
+      ]
+    },
+    "kein_zurueck": {
+      "text": "Im Nebel zählt nur vorwärts. Aber wir fahren zurück, versprochen. Halt dich fest.",
+      "options": [
+        {
+          "text": "Dann los.",
+          "next": "wandel"
+        },
+        {
+          "text": "Ich vertraue dir.",
+          "next": "wandel"
+        }
+      ]
+    },
+    "wandel": {
+      "speaker": "Bordbuch",
+      "text": "Der Nebel wird warm und hell, als würde die Sonne darin wohnen. Die Zeit dreht sich zurück. Ein Ufer mit Säulen taucht auf.",
+      "options": [
+        {
+          "text": "Land in Sicht!",
+          "next": "anlegen"
+        },
+        {
+          "text": "Ist das die Antike?",
+          "next": "antike_frage"
+        }
+      ]
+    },
+    "antike_frage": {
+      "text": "Genau so, wie die Fischer erzählen. Gleich legen wir an.",
+      "options": [
+        {
+          "text": "Anlegen!",
+          "next": "anlegen"
+        },
+        {
+          "text": "Wunderschön.",
+          "next": "anlegen"
+        }
+      ]
+    },
+    "anlegen": {
+      "text": "Der Nebel reißt auf wie ein Vorhang. Festhalten, ich lege am Anleger an. Willkommen in der Antike.",
+      "options": [
+        {
+          "text": "An Land gehen.",
+          "close": true
+        },
+        {
+          "text": "Danke, Kapitän.",
+          "close": true
+        }
+      ]
+    },
+    "gef_doris": {
+      "speaker": "Doris · Späherin",
+      "text": "Ich spüre den Wind und das Wasser, lange bevor man sie sieht. Das hilft uns im Nebel. Hörst du, wie das Meer atmet?",
+      "options": [
+        {
+          "text": "Was suchst du dort?",
+          "next": "wunsch_doris"
+        },
+        {
+          "text": "Danke.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "wunsch_doris": {
+      "speaker": "Doris · Späherin",
+      "text": "In der Stadt möchte ich die alten Zeichen an den Säulen lesen. Vielleicht erzählen sie, wer den Nebel gemacht hat.",
+      "options": [
+        {
+          "text": "Ich helfe dir suchen.",
+          "next": "bord2"
+        },
+        {
+          "text": "Später mehr.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "gef_robinhood": {
+      "speaker": "Robin Hood · Jäger",
+      "text": "Ich sehe die Küste, bevor ihr sie seht. Meine Augen sind gut, mein Bogen auch. Da vorn bewegt sich etwas im Nebel... nur ein Vogel.",
+      "options": [
+        {
+          "text": "Was suchst du dort?",
+          "next": "wunsch_robinhood"
+        },
+        {
+          "text": "Danke.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "wunsch_robinhood": {
+      "speaker": "Robin Hood · Jäger",
+      "text": "Drüben suche ich einen ruhigen Olivenhain zum Ausruhen. Nach der Jagd im Wald tut Stille gut.",
+      "options": [
+        {
+          "text": "Ich helfe dir suchen.",
+          "next": "bord2"
+        },
+        {
+          "text": "Später mehr.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "gef_christine": {
+      "speaker": "Christine Fee · Heilerin",
+      "text": "Keine Sorge, bei mir wird niemand seekrank. Ich habe Tee und Licht dabei. Atme ruhig, dann trägt dich das Schiff.",
+      "options": [
+        {
+          "text": "Was suchst du dort?",
+          "next": "wunsch_christine"
+        },
+        {
+          "text": "Danke.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "wunsch_christine": {
+      "speaker": "Christine Fee · Heilerin",
+      "text": "Ich möchte frische Oliven pflücken, fünf Stück. Daraus mache ich ein Öl, das Wunden heilt.",
+      "options": [
+        {
+          "text": "Ich helfe dir suchen.",
+          "next": "bord2"
+        },
+        {
+          "text": "Später mehr.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "gef_siva": {
+      "speaker": "Siva · Händlerin",
+      "text": "Ich handle mit allem, was an Bord ist. Auch mit guten Worten. Ein guter Handel ist wie ein gutes Gespräch: Beide gehen zufrieden.",
+      "options": [
+        {
+          "text": "Was suchst du dort?",
+          "next": "wunsch_siva"
+        },
+        {
+          "text": "Danke.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "wunsch_siva": {
+      "speaker": "Siva · Händlerin",
+      "text": "Am Markt der Agora will ich einen guten Handel machen. Alte Waren, neue Freunde.",
+      "options": [
+        {
+          "text": "Ich helfe dir suchen.",
+          "next": "bord2"
+        },
+        {
+          "text": "Später mehr.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "nebel_vor": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "nebel_vor_rh"
+        },
+        {
+          "goto": "nebel_vor_doris"
+        }
+      ]
+    },
+    "nebel_vor_doris": {
+      "speaker": "Doris · Späherin",
+      "text": "Der Nebel schluckt jeden Ton. Haltet euch fest, wir fahren hinein. Ich spüre, wie das Wasser unter uns kälter wird.",
+      "options": [
+        {
+          "text": "Festhalten!",
+          "next": "wandel"
+        },
+        {
+          "text": "Kann man umkehren?",
+          "next": "kein_zurueck"
+        }
+      ]
+    },
+    "nebel_vor_rh": {
+      "speaker": "Robin Hood · Jäger",
+      "text": "Der Nebel schluckt jeden Ton. Haltet euch fest, wir fahren hinein. Ich halte die Augen offen, auch wenn ich nichts sehe.",
+      "options": [
+        {
+          "text": "Festhalten!",
+          "next": "wandel"
+        },
+        {
+          "text": "Kann man umkehren?",
+          "next": "kein_zurueck"
+        }
+      ]
+    },
+    "bord": {
+      "route": [
+        {
+          "when": {
+            "figure": "simon"
+          },
+          "goto": "bord__freunde"
+        },
+        {
+          "goto": "simon_dabei"
+        }
+      ]
+    },
+    "gef_simon": {
+      "speaker": "Simon",
+      "text": "Das Wasser trägt uns, ich höre es am Rumpf. Es ist ruhig heute, das ist ein gutes Zeichen. Das Wasser lügt nie.",
+      "options": [
+        {
+          "text": "Was suchst du dort?",
+          "next": "wunsch_simon"
+        },
+        {
+          "text": "Danke.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "wunsch_simon": {
+      "speaker": "Simon",
+      "text": "Ich will wissen, wohin die Strömung führt. Vielleicht gibt es hinter dem Nebel noch mehr Inseln.",
+      "options": [
+        {
+          "text": "Vielleicht finden wir es heraus.",
+          "next": "bord2"
+        },
+        {
+          "text": "Später mehr.",
+          "next": "bord2"
+        }
+      ]
+    },
+    "simon_dabei": {
+      "text": "Vorn am Bug steht Simon und legt die Hand auf die Reling.",
+      "options": [
+        {
+          "text": "Simon fragen",
+          "next": "gef_simon"
+        },
+        {
+          "text": "Zu den Gefährten",
+          "next": "bord__freunde"
+        }
+      ]
+    },
+    "bord__doris_robinhood_christine": {
+      "text": "",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "gef_doris"
+        },
+        {
+          "text": "Robin Hood fragen",
+          "next": "gef_robinhood"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "gef_christine"
+        }
+      ]
+    },
+    "bord__robinhood_christine_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Robin Hood fragen",
+          "next": "gef_robinhood"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "gef_christine"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "gef_siva"
+        }
+      ]
+    },
+    "bord__doris_christine_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "gef_doris"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "gef_christine"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "gef_siva"
+        }
+      ]
+    },
+    "bord__doris_robinhood_siva": {
+      "text": "",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "gef_doris"
+        },
+        {
+          "text": "Robin Hood fragen",
+          "next": "gef_robinhood"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "gef_siva"
+        }
+      ]
+    },
+    "bord__freunde": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "bord__robinhood_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "robinhood"
+          },
+          "goto": "bord__doris_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "christine"
+          },
+          "goto": "bord__doris_robinhood_siva"
+        },
+        {
+          "when": {
+            "figure": "siva"
+          },
+          "goto": "bord__doris_robinhood_christine"
+        },
+        {
+          "goto": "bord__doris_robinhood_christine"
+        }
+      ]
+    }
+  }
+}

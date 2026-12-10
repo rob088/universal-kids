@@ -1,0 +1,19 @@
+Universal V7 (Prototyp) - Fremdbestandteile, Quellen und Lizenzen
+==================================================================
+Stand: 10.12.2026.
+Keine Assets, Namen, Logos, Sounds oder UI-Grafiken aus fremden Spielen.
+Figuren, Welt, Gebaeude und Effekte sind eigener Code (Canvas2D), aus einfachen Formen gezeichnet.
+Die Figuren (Robin Hood, Magic Eric, Christine Fee usw.) sind Spielfiguren; die Figurennamen sind von Robin freigegeben.
+
+Schrift
+-------
+assets/fonts/philosopher-400.woff2  - Philosopher Regular (Teilmenge Latein)
+assets/fonts/philosopher-700.woff2  - Philosopher Bold (Teilmenge Latein)
+  Quelle:  The Philosopher Project Authors, https://github.com/alexeiva/philosopher
+           woff2 aus dem npm-Paket @fontsource/philosopher 5.3.1
+  Lizenz:  SIL Open Font License 1.1, Volltext assets/fonts/OFL.txt
+  Einbindung: lokal per @font-face in index.html, keine externe Anfrage.
+
+Werkzeuge (nicht im Paket)
+--------------------------
+esbuild 0.20.2 (MIT) baut main.js.

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "id": "v5-ankunft-antike",
+  "speaker": "Kapitän",
+  "world": "antike",
+  "start": "an_land",
+  "nodes": {
+    "an_land": {
+      "text": "Fest am Anleger. Seht euch das an: warmer Stein, Säulen, Olivenhaine. Die alte Küste gibt es wirklich.",
+      "options": [
+        {
+          "text": "Was machen wir jetzt?",
+          "next": "plan"
+        },
+        {
+          "text": "Wer geht wohin?",
+          "next": "verteilung"
+        }
+      ]
+    },
+    "plan": {
+      "text": "Ich bleibe beim Schiff und flicke das Segel. Seht euch um, lernt die Leute kennen, sprecht mit Sokrates auf der Akropolis. Wollt ihr heim, ich warte hier.",
+      "options": [
+        {
+          "text": "Wer geht wohin?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Verstanden.",
+          "next": "ende"
+        }
+      ]
+    },
+    "ende": {
+      "text": "Gut. Ich warte am Anleger. Sprich mich an, wenn du heim willst. Das Schiff kennt den Weg durch den Nebel.",
+      "options": [
+        {
+          "text": "Bis später.",
+          "close": true
+        },
+        {
+          "text": "Los geht's.",
+          "close": true
+        }
+      ]
+    },
+    "ank_doris": {
+      "speaker": "Doris · Späherin",
+      "text": "An den Säulen sind alte Zeichen. Ich lese sie für uns.",
+      "options": [
+        {
+          "text": "Noch jemand?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Bis später.",
+          "next": "ende"
+        }
+      ]
+    },
+    "ank_robinhood": {
+      "speaker": "Robin Hood · Jäger",
+      "text": "Der Olivenhain liegt ruhig da. Ich sehe mich dort um.",
+      "options": [
+        {
+          "text": "Noch jemand?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Bis später.",
+          "next": "ende"
+        }
+      ]
+    },
+    "ank_christine": {
+      "speaker": "Christine Fee · Heilerin",
+      "text": "Die Oliven sind reif. Pflück fünf Stück, dann mache ich ein Öl.",
+      "options": [
+        {
+          "text": "Noch jemand?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Bis später.",
+          "next": "ende"
+        }
+      ]
+    },
+    "ank_siva": {
+      "speaker": "Siva · Händlerin",
+      "text": "Am Markt der Agora gibt es viel zu handeln. Komm mit, wenn du magst.",
+      "options": [
+        {
+          "text": "Noch jemand?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Bis später.",
+          "next": "ende"
+        }
+      ]
+    },
+    "verteilung": {
+      "route": [
+        {
+          "when": {
+            "figure": "simon"
+          },
+          "goto": "verteilung__freunde"
+        },
+        {
+          "goto": "simon_dabei"
+        }
+      ]
+    },
+    "ank_simon": {
+      "speaker": "Simon",
+      "text": "Ich bleibe am Anleger und schaue aufs Wasser. Das Meer hier ist klar. Wenn du Fragen zum Wasser hast, frag mich.",
+      "options": [
+        {
+          "text": "Noch jemand?",
+          "next": "verteilung"
+        },
+        {
+          "text": "Bis später.",
+          "next": "ende"
+        }
+      ]
+    },
+    "simon_dabei": {
+      "text": "Am Anleger bleibt Simon bei den Wellen stehen.",
+      "options": [
+        {
+          "text": "Simon fragen",
+          "next": "ank_simon"
+        },
+        {
+          "text": "Wer geht wohin?",
+          "next": "verteilung__freunde"
+        }
+      ]
+    },
+    "verteilung__doris_robinhood_christine": {
+      "text": "Doris geht zu den Säulen am Rand der Agora. Robin Hood schaut sich am Hain um. Christine Fee geht in den Olivenhain. Frag sie, was sie vorhaben.",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "ank_doris"
+        },
+        {
+          "text": "Robin Hood fragen",
+          "next": "ank_robinhood"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "ank_christine"
+        }
+      ]
+    },
+    "verteilung__robinhood_christine_siva": {
+      "text": "Robin Hood schaut sich am Hain um. Christine Fee geht in den Olivenhain. Siva geht zum Markt der Agora. Frag sie, was sie vorhaben.",
+      "options": [
+        {
+          "text": "Robin Hood fragen",
+          "next": "ank_robinhood"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "ank_christine"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "ank_siva"
+        }
+      ]
+    },
+    "verteilung__doris_christine_siva": {
+      "text": "Doris geht zu den Säulen am Rand der Agora. Christine Fee geht in den Olivenhain. Siva geht zum Markt der Agora. Frag sie, was sie vorhaben.",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "ank_doris"
+        },
+        {
+          "text": "Christine Fee fragen",
+          "next": "ank_christine"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "ank_siva"
+        }
+      ]
+    },
+    "verteilung__doris_robinhood_siva": {
+      "text": "Doris geht zu den Säulen am Rand der Agora. Robin Hood schaut sich am Hain um. Siva geht zum Markt der Agora. Frag sie, was sie vorhaben.",
+      "options": [
+        {
+          "text": "Doris fragen",
+          "next": "ank_doris"
+        },
+        {
+          "text": "Robin Hood fragen",
+          "next": "ank_robinhood"
+        },
+        {
+          "text": "Siva fragen",
+          "next": "ank_siva"
+        }
+      ]
+    },
+    "verteilung__freunde": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "verteilung__robinhood_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "robinhood"
+          },
+          "goto": "verteilung__doris_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "christine"
+          },
+          "goto": "verteilung__doris_robinhood_siva"
+        },
+        {
+          "when": {
+            "figure": "siva"
+          },
+          "goto": "verteilung__doris_robinhood_christine"
+        },
+        {
+          "goto": "verteilung__doris_robinhood_christine"
+        }
+      ]
+    }
+  }
+}

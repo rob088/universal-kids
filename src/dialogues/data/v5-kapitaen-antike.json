@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "v5-kapitaen-antike",
+  "speaker": "Kapitän",
+  "world": "antike",
+  "start": "hub",
+  "nodes": {
+    "hub": {
+      "once": [
+        {
+          "action": "quest",
+          "id": "v5_rueckkehr",
+          "status": "aktiv"
+        }
+      ],
+      "text": "Das Schiff liegt ruhig am Anleger, die Sonne steht warm über den Säulen. Willst du schon heim, oder siehst du dich noch um?",
+      "options": [
+        {
+          "text": "Zurück zur Erde.",
+          "next": "heim_frage"
+        },
+        {
+          "text": "Ich sehe mich um.",
+          "close": true
+        }
+      ]
+    },
+    "heim_frage": {
+      "text": "Gut. Alle an Bord, dein Vorrat reist mit. Danach liegt die alte Küste wieder im Nebel, als wäre sie nie da gewesen. Leinen los?",
+      "options": [
+        {
+          "text": "Leinen los!",
+          "close": true,
+          "effects": [
+            {
+              "action": "schiffReise",
+              "ziel": "erde"
+            }
+          ]
+        },
+        {
+          "text": "Noch nicht.",
+          "close": true
+        }
+      ]
+    },
+    "crew": {
+      "route": [
+        {
+          "when": {
+            "figure": "simon"
+          },
+          "goto": "crew__freunde"
+        },
+        {
+          "goto": "simon_dabei"
+        }
+      ]
+    },
+    "simon_dabei": {
+      "text": "Am Anleger sitzt Simon und lässt die Hand durchs Wasser gleiten.",
+      "options": [
+        {
+          "text": "Simon fragen",
+          "next": "simon_kai"
+        }
+      ]
+    },
+    "crew__doris_robinhood_christine": {
+      "text": "",
+      "options": [
+        {
+          "text": "Zurück zur Erde.",
+          "next": "heim_frage"
+        },
+        {
+          "text": "Danke.",
+          "close": true
+        }
+      ]
+    },
+    "crew__robinhood_christine_siva": {
+      "text": "Robin Hood, Christine Fee und Siva sind in der Stadt unterwegs. Allen geht es gut.",
+      "options": [
+        {
+          "text": "Zurück zur Erde.",
+          "next": "heim_frage"
+        },
+        {
+          "text": "Danke.",
+          "close": true
+        }
+      ]
+    },
+    "crew__doris_christine_siva": {
+      "text": "Doris, Christine Fee und Siva sind in der Stadt unterwegs. Allen geht es gut.",
+      "options": [
+        {
+          "text": "Zurück zur Erde.",
+          "next": "heim_frage"
+        },
+        {
+          "text": "Danke.",
+          "close": true
+        }
+      ]
+    },
+    "crew__doris_robinhood_siva": {
+      "text": "Doris, Robin Hood und Siva sind in der Stadt unterwegs. Allen geht es gut.",
+      "options": [
+        {
+          "text": "Zurück zur Erde.",
+          "next": "heim_frage"
+        },
+        {
+          "text": "Danke.",
+          "close": true
+        }
+      ]
+    },
+    "crew__freunde": {
+      "route": [
+        {
+          "when": {
+            "figure": "doris"
+          },
+          "goto": "crew__robinhood_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "robinhood"
+          },
+          "goto": "crew__doris_christine_siva"
+        },
+        {
+          "when": {
+            "figure": "christine"
+          },
+          "goto": "crew__doris_robinhood_siva"
+        },
+        {
+          "when": {
+            "figure": "siva"
+          },
+          "goto": "crew__doris_robinhood_christine"
+        },
+        {
+          "goto": "crew__doris_robinhood_christine"
+        }
+      ]
+    },
+    "simon_kai": {
+      "speaker": "Simon",
+      "text": "Das Wasser hier ist warm und klar. Es flüstert von alten Zeiten. Hörst du es auch?",
+      "options": [
+        {
+          "text": "Ich höre es.",
+          "next": "simon_kai_lore"
+        },
+        {
+          "text": "Nur die Wellen.",
+          "next": "crew__freunde"
+        }
+      ]
+    },
+    "simon_kai_lore": {
+      "speaker": "Simon",
+      "text": "Dann verstehst du es. Das Wasser verbindet alle Küsten, auch die, die wir noch nicht kennen.",
+      "options": [
+        {
+          "text": "Danke, Simon.",
+          "next": "crew__freunde"
+        }
+      ]
+    }
+  }
+}
