@@ -17,7 +17,8 @@ test('Elemente je Figur laut Entscheidung', () => {
   assert.deepEqual(elementeVon('christine'), ['erde']);
   assert.deepEqual(elementeVon('magiceric'), ['erde']);
   assert.deepEqual(elementeVon('maya'), ['erde', 'wasser', 'feuer', 'luft']);
-  assert.equal(rolleVon('maya'), 'Herrin der vier Elemente');
+  assert.equal(rolleVon('maya'), 'Meister');
+  for (const id of STARTKARTEN) if (id !== 'maya') assert.notEqual(rolleVon(id), 'Meister', id);
   for (const n of ['katze', 'kapitaen', 'sokrates']) assert.deepEqual(elementeVon(n), [], n + ' bändigt nicht');
   assert.equal(darfWirken('robinhood', 'feuer'), false);
   assert.equal(darfWirken('simon', 'feuer'), true);

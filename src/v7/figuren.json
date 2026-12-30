@@ -14,7 +14,7 @@
     "simon":     { "name": "Simon",         "rolle": "",         "elemente": ["luft", "feuer"],  "stufe": 1, "eigenstaendig": true, "_rolle": "Beiname gestrichen (Robin, 10.12.2026), kein Ersatz." },
     "christine": { "name": "Christine Fee", "rolle": "Heilerin", "elemente": ["erde"],           "stufe": 1, "paar": "magiceric", "quelleRolle": "Shiva-Specs 2.6" },
     "magiceric": { "name": "Magic Eric",    "rolle": "",         "elemente": ["erde"],           "stufe": 1, "paar": "christine" },
-    "maya":      { "name": "Maya",          "rolle": "Herrin der vier Elemente", "elemente": ["erde", "wasser", "feuer", "luft"], "stufe": 1, "begleiter": "katze", "quelleRolle": "Robin, 10.12.2026, 10:16" },
+    "maya":      { "name": "Maya",          "rolle": "Meister", "elemente": ["erde", "wasser", "feuer", "luft"], "stufe": 1, "begleiter": "katze", "quelleRolle": "Robin, 30.12.2026: nur Maya trägt den Titel Meister." },
     "siva":      { "name": "Siva",          "rolle": "",         "elemente": ["erde"],           "stufe": 1, "begleiterin": true, "startkarte": false, "_rolle": "Rolle widersprüchlich (Specs: Händlerin/Verhandlerin, figuren.json v6: Geschäftsmann): offen, mit Robin klären, deshalb leer." }
   },
   "bendetNicht": ["katze", "kapitaen", "sokrates"],

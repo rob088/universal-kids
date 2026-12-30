@@ -83,7 +83,7 @@ export function createSpiel(canvas, o = {}) {
 
   // ---------- Größe ----------
   api.groesse = () => {
-    dpr = o.lite ? 1 : Math.min(2, window.devicePixelRatio || 1); /* ?lite=1: weniger Pixel */ breite = canvas.clientWidth; hoehe = canvas.clientHeight;
+    dpr = o.lite ? 1 : Math.min(1.5, window.devicePixelRatio || 1); /* DPR höchstens 1.5; ?lite=1: 1 */ breite = canvas.clientWidth; hoehe = canvas.clientHeight;
     canvas.width = Math.round(breite * dpr); canvas.height = Math.round(hoehe * dpr);
     const kurz = Math.min(breite, hoehe);
     zoom = Math.max(0.78, Math.min(2.2, kurz / (12.5 * T)));

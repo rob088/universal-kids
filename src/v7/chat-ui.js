@@ -21,7 +21,7 @@ export function createChatFenster(wurzel, { spiel, onAuf, onZu, onDialog }) {
   for (const p of PHRASEN) { const k = document.createElement('button'); k.type = 'button'; k.className = 'v7-chat-phrase'; k.dataset.phrase = p.id; k.textContent = p.text; k.addEventListener('click', (e) => { e.stopPropagation(); api.phrase(p.id); }); phr.appendChild(k); }
   const huette = document.createElement('button'); huette.type = 'button'; huette.className = 'v7-chat-phrase v7-chat-dialog'; huette.textContent = 'Über die Hütte reden'; huette.hidden = true;
   huette.addEventListener('click', (e) => { e.stopPropagation(); const a = chat.partner; api.zu(); onDialog && onDialog(a); }); phr.appendChild(huette);
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
   for (const m of EMOTES) {
     const k = document.createElement('button'); k.type = 'button'; k.className = 'v7-chat-emote'; k.dataset.emote = m.id; k.setAttribute('aria-label', m.name); k.title = m.name;
     const cv = document.createElement('canvas'); cv.width = 36 * dpr; cv.height = 36 * dpr; const x = cv.getContext('2d'); x.scale(dpr * 1.25, dpr * 1.25); x.translate(14.4, 14.4); x.lineJoin = 'round'; x.lineCap = 'round'; zeichneEmote(x, m.id);

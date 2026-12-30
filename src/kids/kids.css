@@ -137,3 +137,38 @@ body.kids #banner { font-size: 13px; }
   .k-gross-bild { width: min(200px, 30vh); }
   .k-gross { font-size: 17px; min-height: 48px; padding: 8px 14px; }
 }
+
+/* Segeln */
+.k-segeln { position: absolute; inset: 0; z-index: 47; display: flex; flex-direction: column; background: #4eb3e0; padding: calc(var(--sat) + 26px) calc(var(--sar) + 8px) calc(var(--sab) + 8px) calc(var(--sal) + 8px); gap: 6px; }
+.k-segeln[hidden] { display: none; }
+.k-segeln-kopf { display: flex; align-items: center; gap: 10px; }
+.k-segeln-kopf b { flex: 1; font: 900 28px var(--held); color: #fff; -webkit-text-stroke: 2px var(--ink); }
+.k-segeln-zahl { font: 800 18px var(--held); color: var(--ink); background: var(--gelb); border: 3px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+.k-segeln-meer { flex: 1; min-height: 0; width: 100%; border: 4px solid var(--ink); border-radius: 16px; touch-action: none; background: #4eb3e0; }
+.k-segeln-wind { position: absolute; left: calc(var(--sal) + 16px); top: calc(var(--sat) + 78px); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.k-segeln-wind canvas { width: 72px; height: 72px; }
+.k-segeln-wind span { font: 800 14px var(--held); color: var(--ink); background: var(--papier); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.k-segeln-steuer { display: flex; justify-content: space-between; gap: 12px; }
+.k-segeln-steuer .k-btn { min-width: 88px; min-height: 64px; font-size: 28px; }
+.k-segeln-tipp, .k-segeln-ziel { margin: 0; text-align: center; font: 800 16px var(--held); color: var(--ink); background: var(--papier); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 10px; }
+.k-segeln-ziel { background: #bff0c8; }
+
+/* Familien-Chat */
+.k-familie { position: absolute; inset: 0; z-index: 48; display: flex; flex-direction: column; gap: 8px; padding: calc(var(--sat) + 26px) calc(var(--sar) + 10px) calc(var(--sab) + 10px) calc(var(--sal) + 10px); background: #7ec8ef; background-image: radial-gradient(rgba(27,20,16,.16) 1.4px, transparent 1.6px); background-size: 10px 10px; color: #1b1410; }
+.k-familie[hidden] { display: none; }
+.k-familie-kopf { display: flex; align-items: center; gap: 10px; }
+.k-familie-kopf b { flex: 1; font: 900 28px var(--held); color: #fff; -webkit-text-stroke: 2px var(--ink); }
+.k-familie-karte { margin: auto; width: min(520px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; background: var(--papier); border: 5px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--ink); padding: 20px; text-align: center; }
+.k-familie-karte p { margin: 0; font: 700 18px/1.3 var(--held); color: var(--ink); }
+.k-familie-gross { font: 900 36px var(--held) !important; }
+.k-familie-code, .k-familie-form input { width: 100%; font: 700 22px var(--held); color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; min-height: 52px; -webkit-user-select: text; user-select: text; }
+.k-familie-bilder, .k-familie-phrasen, .k-familie-emojis { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.k-familie-bild, .k-familie-emoji { font-size: 28px; min-width: 64px; min-height: 64px; }
+.k-familie-phrase { font-size: 18px; min-height: 52px; }
+.k-familie-log { flex: 1; min-height: 80px; overflow: auto; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 10px 12px; font: 800 22px/1.4 var(--held); color: #1b1410; }
+.k-familie-zeile { margin: 0 0 8px; color: #1b1410; }
+.k-familie-zeile b { color: #123a66; }
+.k-familie-zeile span { color: #1b1410; }
+.k-familie-form { display: flex; gap: 8px; }
+.k-familie-wer, .k-familie-hinweis, .k-familie-wahl { margin: 0; font: 800 16px var(--held); color: var(--ink); text-align: center; }
+.k-segeln-knopf, .k-chat-knopf { font-size: 16px; min-width: 108px; }

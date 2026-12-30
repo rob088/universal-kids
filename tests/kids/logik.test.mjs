@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { scanText } = require('../v7/sperr-scan.cjs');
 const lies = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const KIDS = ['src/kids/logik.js', 'src/kids/kids.js', 'src/kids/stationen.js', 'src/kids/zeichnen.js', 'src/kids/ton.js', 'src/kids/kids.css'];
+const KIDS = ['src/kids/logik.js', 'src/kids/kids.js', 'src/kids/stationen.js', 'src/kids/zeichnen.js', 'src/kids/ton.js', 'src/kids/kids.css', 'src/kids/segeln.js', 'src/kids/segeln-logik.js', 'src/kids/familien-chat.js', 'src/kids/familien-chat-logik.js', 'src/net/galaxy-mmo-client.js', 'src/net/mmo-config.js', 'src/net/familie-protokoll.js', 'src/net/familie-raum.js'];
 const mem = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; }, m }; };
 
 test('12 eigene Wesen, je 3 pro Element, eindeutige deutsche Namen, je eine große Form', () => {
