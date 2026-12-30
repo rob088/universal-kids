@@ -62,12 +62,22 @@ test('Protokoll: join/state/pos/collect/chat, Raumtyp familie, gemeinsames Ziel'
   assert.equal(pruefeNachricht({ t: 'oeffentlich' }), null);
   const z = zielStand({ sterneZahl: ZIEL.sterne, muschelZahl: ZIEL.muscheln, inselnZahl: ZIEL.inseln });
   assert.equal(z.fertig, true);
+  const einmal = pruefeNachricht({ t: 'state', ziel: { sterneZahl: 4, muschelZahl: 2, inselnZahl: 1 } });
+  const zweimal = pruefeNachricht(einmal);
+  assert.equal(einmal.ziel.sterneIst, 4);
+  assert.equal(zweimal.ziel.sterneIst, 4);
+  assert.equal(zweimal.ziel.muschelIst, 2);
+  assert.equal(zweimal.ziel.inselnIst, 1);
   const raum = createFamilieRaum({ bereit: false, onNachricht() {}, sitzung: { charakterName: 'Maya' } });
   raum.anwenden({ t: 'join', id: 'p2', charakterName: 'Robin Hood', figur: 'robinhood', spiel: 'segeln' });
   raum.anwenden({ t: 'pos', id: 'p2', charakterName: 'Robin Hood', figur: 'robinhood', spiel: 'segeln', x: 100, y: 200, winkel: 0.2 });
   raum.anwenden({ t: 'collect', id: 'stern0', art: 'stern', von: 'Robin Hood', sterneZahl: 1, muschelZahl: 0, inselnZahl: 0 });
   assert.equal(raum.andere('segeln').length, 1);
   assert.equal(raum.stand().ziel.sterneIst, 1);
+  raum.anwenden(zweimal);
+  assert.equal(raum.stand().ziel.sterneIst, 4);
+  assert.match(lies('src/kids/kids.css'), /\.k-familie-log \{[^}]*color: #1b1410/);
+  assert.match(lies('src/kids/kids.css'), /\.k-familie-log \{[^}]*22px/);
   assert.match(lies('docs/FAMILIEN-SYNC.md'), /Raumtyp: `familie`/);
 });
 

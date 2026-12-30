@@ -16,9 +16,11 @@ export function sauberChat(text) {
 }
 
 export function zielStand(s = {}) {
-  const sterneIst = Math.max(0, Number(s.sterneZahl) || 0);
-  const muschelIst = Math.max(0, Number(s.muschelZahl) || 0);
-  const inselnIst = Math.max(0, Number(s.inselnZahl) || 0);
+  // Rohwerte (sterneZahl) und schon gelesener Stand (sterneIst) sind beide gültig.
+  // Sonst wird das Ziel beim zweiten Lesen wieder 0/12.
+  const sterneIst = Math.max(0, Number(s.sterneIst ?? s.sterneZahl) || 0);
+  const muschelIst = Math.max(0, Number(s.muschelIst ?? s.muschelZahl) || 0);
+  const inselnIst = Math.max(0, Number(s.inselnIst ?? s.inselnZahl) || 0);
   return {
     sterne: ZIEL.sterne, muscheln: ZIEL.muscheln, inseln: ZIEL.inseln,
     sterneIst, muschelIst, inselnIst,
