@@ -87,7 +87,7 @@ export function starteV7() {
   const holeGrund = () => { if (spiel.welt && grundWelt !== spiel.welt) { grund = kartenGrund(spiel.welt); grundWelt = spiel.welt; } return grund; };
   const figurPunkte = () => spiel.figurenNpc.map((f) => ({ x: f.x, y: f.y, gruppe: spiel.gruppe.hat(f.art) }));
   function zeichneMini() {
-    if (!spiel.welt) return; const cv = mini.querySelector('canvas'); const r = cv.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);
+    if (!spiel.welt) return; const cv = mini.querySelector('canvas'); const r = cv.getBoundingClientRect(); const d = Math.min(1.5, devicePixelRatio || 1);
     const W = Math.round(r.width * d), H = Math.round(r.height * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const x = cv.getContext('2d'); const s = Math.min(W / spiel.welt.w, H / spiel.welt.h);
     x.fillStyle = '#2f86c8'; x.fillRect(0, 0, W, H);
@@ -98,7 +98,7 @@ export function starteV7() {
   function karteAuf() {
     if (!spiel.welt) return; chatF.zu(); blase.zu(); gross.hidden = false; spiel.pausiert = true; ein.loslassen(); ein.an = false; zeigeZaehler();
     requestAnimationFrame(() => {
-      const cv = gross.querySelector('canvas'); const r = cv.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      const cv = gross.querySelector('canvas'); const r = cv.getBoundingClientRect(); const d = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
       const x = cv.getContext('2d'); const s = Math.min(cv.width / spiel.welt.w, cv.height / spiel.welt.h); x.fillStyle = '#2f86c8'; x.fillRect(0, 0, cv.width, cv.height);
       zeichneKarte(x, { grund: holeGrund(), welt: spiel.welt, s, ox: (cv.width - spiel.welt.w * s) / 2, oy: (cv.height - spiel.welt.h * s) / 2, spieler: spiel.spieler, figuren: figurPunkte(), ent: spiel.ent, dpr: d, voll: true });
     });
@@ -167,7 +167,7 @@ export function starteV7() {
   const wAlt = alt(SCHLUESSEL.welt) === 'erde' ? 'moderne' : alt(SCHLUESSEL.welt);
   let gewWelt = [stand.stand.welt, wAlt].find((w) => WELTEN.some((x) => x.id === w)) || null;
   let gewFigur = [stand.stand.figur, alt(SCHLUESSEL.figur)].find((f) => STARTKARTEN.includes(f)) || null;
-  const dpr = Math.min(2, devicePixelRatio || 1);
+  const dpr = Math.min(1.5, devicePixelRatio || 1);
   for (const w of WELTEN) {
     const b = h('button', 'v7-welt', `<canvas></canvas><span class="v7-titel v7-held">${w.titel}</span><span class="v7-zeile">${w.zeile}</span>`); b.type = 'button'; b.dataset.welt = w.id;
     b.addEventListener('click', () => { gewWelt = w.id; wWahl.hidden = true; zeigeFiguren(); });
@@ -219,6 +219,8 @@ export function starteV7() {
   requestAnimationFrame(() => wWahl.querySelectorAll('canvas').forEach((c) => weltVorschau(c, c.parentElement.dataset.welt)));
   let letzt = performance.now(), n = 0, acc = 0, posT = 0;
   function schleife(t) {
+    requestAnimationFrame(schleife);
+    if (document.hidden) { letzt = t; return; } // Hintergrund: Zeichnen pausieren
     const dt = Math.min(0.05, (t - letzt) / 1000); letzt = t; n++; acc += dt; if (acc >= 1) { spiel.setFps(Math.round(n / acc)); n = 0; acc = 0; }
     if (!hud.hidden || spiel.welt) {
       spiel.update(dt, ein.richtung()); spiel.zeichne(); blase.update(dt, innerWidth, innerHeight);
@@ -227,7 +229,6 @@ export function starteV7() {
       for (const [e, k] of Object.entries(elKnoepfe)) k.querySelector('.v7-ab').style.setProperty('--a', spiel.ab.anteil(e, spiel.zeit).toFixed(3));
       posT += dt; if (posT > 5 && spiel.welt) { posT = 0; stand.aendern({ position: { x: Math.round(spiel.spieler.x), y: Math.round(spiel.spieler.y) } }); }
     }
-    requestAnimationFrame(schleife);
   }
   requestAnimationFrame(schleife);
   const lad = document.getElementById('loading'); if (lad) { lad.classList.add('gone'); setTimeout(() => lad.remove(), 500); }

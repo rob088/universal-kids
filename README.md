@@ -20,8 +20,12 @@ Browser-Tests lokal (`tests/v7/*.browser.cjs`, `tests/v7/browser.test.cjs`, `tes
 - **Stationen** (leuchtend, nah am Start): Malstation (Farben, Pinsel, Radierer, Stempel, Galerie, „Male dein eigenes Wesen“ → Karte im Sammelbuch),
   Ausmalbilder (Füllen), Wesen-Memory, Sternenfangen, Punkt zu Punkt. Maus und Touch.
 - Töne werden im Browser erzeugt (WebAudio, keine Dateien), erst nach der ersten Berührung; Schalter „Ton an/aus“.
-- `?lite=1`: Canvas mit Pixeldichte 1 für schwächere Handys.
-- Kein Freitext in den Kids-Teilen; Namen für eigene Wesen aus Bausteinen. Alles bleibt im Browser (localStorage, Präfix `ukids_`).
+- `?lite=1`: Canvas mit Pixeldichte 1 für schwächere Handys. Sonst Pixeldichte höchstens 1,5. Im Hintergrund pausiert das Zeichnen.
+- **Segeln:** sanftes Minispiel. Boot per Tippen steuern, Wind als Pfeil, Sterne und Muscheln sammeln, drei Inseln besuchen. Kein Verlieren, keine Strafuhr.
+- **Familien-Chat:** nur getippter Text. Nutzer schreiben eine Nachricht und senden sie. Keine Satz-Knöpfe, keine Emoji-Auswahl, kein Mikrofon. Nur nach Familien-Login über den Galaxy-Two-Server (`src/net/galaxy-mmo-client.js`). `MMO_SERVER_URL` in `src/net/mmo-config.js` bleibt leer, bis Robin die Adresse setzt. Dann zeigt der Chat „Chat kommt bald“ und das Spiel läuft offline. Keine öffentlichen Räume, keine Fremden, keine Profile. Vom Kind nur der Charakter-Name.
+- **Co-op:** Segeln und die Welten laufen gemeinsam im Familien-Raum. Beide Boote bzw. Charaktere sind sichtbar, Sterne und Muscheln zählen zusammen, gemeinsames Ziel ohne Wettkampf. Sync über denselben Familien-WebSocket (`join` / `state` / `pos` / `collect`). Nachrichten für den Server: `docs/FAMILIEN-SYNC.md`. Ohne Server-URL bleibt alles allein und offline.
+- Maya trägt als einzige Figur den Titel **Meister**. In der Oberfläche heißt die Spielfigur **Charakter**.
+- Kein Freitext in den Kids-Teilen außer dem optionalen kurzen Familien-Satz; Namen für eigene Wesen aus Bausteinen. Alles bleibt im Browser (localStorage, Präfix `ukids_`), solange der Chat-Server fehlt.
 
 ---
 

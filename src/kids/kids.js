@@ -7,7 +7,13 @@ import { WESEN, WESEN_NACH_ID, ELEMENTE, STATIONEN, RUHEZEIT, KREIS, ENTWICKLUNG
 import { zeichneWesen, wesenBild, zeichneStation } from './zeichnen.js';
 import { createTon } from './ton.js';
 import { createStationen } from './stationen.js';
+import { createSegeln } from './segeln.js';
+import { createFamilienChat } from './familien-chat.js';
 import { T, istFest } from '../v7/welt.js';
+import { nameVon } from '../v7/regeln.js';
+import { bilderFuer } from '../v7/zeichnen.js';
+import { createGalaxyMmo } from '../net/galaxy-mmo-client.js';
+import { createFamilieRaum } from '../net/familie-raum.js';
 
 const INK = '#1b1410';
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -24,6 +30,8 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
   let stationen = [], wild = [], ziel = null, offen = null; // offen: 'begegnung' | 'kreis' | 'duell' | 'sammelbuch' | 'station'
   const mit = { x: 0, y: 0, fx: 1, t: 0, an: false }; // Wesen-Freund, der der Spielerfigur folgt
   const log = [];
+  const mmo = createGalaxyMmo();
+  const raum = createFamilieRaum(mmo);
 
   // ---------- Welt: Stationen und Wesen platzieren ----------
   const orig = spiel.ladeWelt;
@@ -63,6 +71,7 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
       const dx = zx - mit.x, dy = zy - mit.y, d = Math.hypot(dx, dy);
       if (d > 8 * T) { mit.x = zx; mit.y = zy; } else if (d > 6) { const s = Math.min(d, (d > 2 * T ? 6 : 4) * T * dt); const nx = mit.x + (dx / d) * s, ny = mit.y + (dy / d) * s; if (!istFest(w, nx, ny - 4) || d > 3 * T) { mit.x = nx; mit.y = ny; } if (Math.abs(dx) > 2) mit.fx = dx < 0 ? -1 : 1; }
     }
+    if (raum.bereit) raum.pos({ spiel: offen === 'station' ? 'station' : 'welt', x: sp.x, y: sp.y, winkel: Math.atan2(sp.fy, sp.fx), figur: spiel.figur });
     // nächstes Ziel für den Aktions-Knopf
     ziel = null; let bd = 1.6 * T;
     for (const s of stationen) { const d = Math.hypot(s.x - sp.x, s.y - sp.y); if (d < bd) { bd = d; ziel = { typ: 'station', s }; } }
@@ -76,6 +85,14 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
     for (const w of wild) if (!w.weg && sicht(w.x, w.y)) l.push({ y: w.y, zeichne: (c) => { c.save(); c.translate(w.x, w.y); zeichneWesen(c, w.wesen, { t: w.t, blick: w.blick }); c.restore(); } });
     if (mit.an) { const f = stand.freunde[stand.begleiter]; const W = WESEN_NACH_ID[stand.begleiter]; if (W && sicht(mit.x, mit.y)) l.push({ y: mit.y, zeichne: (c) => { c.save(); c.translate(mit.x, mit.y); c.scale(0.9, 0.9); zeichneWesen(c, W, { t: mit.t, gross: f.gross, blick: mit.fx, muede: ruht(W.id) }); c.restore(); } }); }
     if (ziel && !spiel.pausiert) { const p = ziel.typ === 'station' ? ziel.s : ziel.c; const hoch = ziel.typ === 'station' ? 62 : 42; l.push({ y: p.y + 999, zeichne: (c) => { c.save(); c.translate(p.x, p.y - hoch + Math.sin(tt * 5) * 2.5); c.fillStyle = '#ffe14a'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill(); c.stroke(); c.fillStyle = INK; c.font = '900 14px "Philosopher", serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ziel.typ === 'station' ? '★' : '♥', 0, 1); c.restore(); } }); }
+    for (const p of raum.andere()) {
+      if (p.spiel === 'segeln' || !sicht(p.x, p.y)) continue;
+      l.push({ y: p.y, zeichne: (c) => {
+        const art = p.figur && bilderFuer(p.figur, 1) ? p.figur : 'maya';
+        try { const b = bilderFuer(art, 1).vorn[0]; c.drawImage(b.c, p.x - b.ox, p.y - b.oy); } catch (_) { /* Figur unbekannt */ }
+        c.fillStyle = INK; c.font = '800 13px "Philosopher", serif'; c.textAlign = 'center'; c.fillText(p.charakterName || 'Familie', p.x, p.y - 70);
+      } });
+    }
     return l;
   };
 
@@ -83,11 +100,19 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
   const leiste = h('div', 'k-hudleiste'); hud.appendChild(leiste);
   const bBuch = knopf('k-gelb k-buch', '<b>Sammelbuch</b><small></small>', 'Sammelbuch öffnen (B)'); bBuch.dataset.a = 'sammelbuch';
   const bTon = knopf('k-ton', '', 'Ton an oder aus'); const tonText = () => { bTon.textContent = ton.an ? 'Ton an' : 'Ton aus'; };
-  leiste.append(bBuch, bTon); tonText();
+  const bSegeln = knopf('k-blau k-segeln-knopf', '⛵ Segeln', 'Segeln spielen'); bSegeln.dataset.a = 'segeln';
+  const bChat = knopf('k-pink k-chat-knopf', '💬 Chat', 'Familien-Chat öffnen'); bChat.dataset.a = 'chat';
+  leiste.append(bBuch, bSegeln, bChat, bTon); tonText();
   const zeigeZahl = () => { bBuch.querySelector('small').textContent = `${anzahlFreunde(stand)} / ${WESEN.length}`; };
   zeigeZahl();
   bTon.addEventListener('click', (e) => { e.stopPropagation(); ton.schalten(); tonText(); ton.klick(); });
   bBuch.addEventListener('click', (e) => { e.stopPropagation(); ton.klick(); sammelbuch(); });
+  const charakterName = () => nameVon(spiel.figur) || 'Maya';
+  const figurId = () => spiel.figur || 'maya';
+  const segeln = createSegeln(root, { ton, lite, raum, charakterName, figur: figurId, onZu: () => { if (offen === 'segeln') { offen = null; onPause(false); } } });
+  const familie = createFamilienChat(root, { charakterName, figur: figurId, mmo, raum, onAuf: () => {}, onZu: () => { if (offen === 'chat') { offen = null; onPause(false); } } });
+  bSegeln.addEventListener('click', (e) => { e.stopPropagation(); if (offen) return; ton.klick(); offen = 'segeln'; onPause(true); aktion.hidden = true; segeln.auf(); });
+  bChat.addEventListener('click', (e) => { e.stopPropagation(); if (offen) return; ton.klick(); offen = 'chat'; onPause(true); aktion.hidden = true; familie.auf(); });
   const aktion = knopf('k-aktion k-gelb', '', 'Spielen'); aktion.hidden = true; hud.appendChild(aktion);
   aktion.addEventListener('click', (e) => { e.stopPropagation(); handeln(); });
   aktion.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -301,7 +326,7 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
   // ---------- Tasten ----------
   addEventListener('keydown', (e) => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.code === 'Escape' && offen) { if (offen === 'station') stationsRahmen.zu(); else schliesse(); return; }
+    if (e.code === 'Escape' && offen) { if (offen === 'station') stationsRahmen.zu(); else if (offen === 'segeln') segeln.zu(); else if (offen === 'chat') familie.zu(); else schliesse(); return; }
     if (offen === 'kreis' && (e.code === 'Space' || e.code === 'Enter') && kreisLauf) { e.preventDefault(); kreisLauf.tippe(); return; }
     if (offen) return;
     if ((e.code === 'KeyF' || e.code === 'Space') && !e.repeat && ein.an && ziel) { e.preventDefault(); handeln(); }
@@ -319,6 +344,9 @@ export function createKids({ root, hud, spiel, ein, speicher, onPause, lite = fa
       zuWesen: (nr) => { const c = wild[nr]; if (c) { c.ziel = null; c.warte = 99; c.scheu = 0; spiel.spieler.x = c.x - 0.8 * T; spiel.spieler.y = c.y; } return c ? c.wesen.id : null; },
       handeln, oeffneStation, sammelbuch, schliesse,
       kreisTippen: (a) => kreisLauf && kreisLauf.tippe(a),
+      segelnAuf: () => { if (!offen) { offen = 'segeln'; onPause(true); segeln.auf(); } },
+      chatAuf: () => { if (!offen) { offen = 'chat'; onPause(true); familie.auf(); } },
+      segeln, familie, raum,
       duellZug: (t) => duell && duell.zugA && duell.zugA(t),
       station: () => stationsRahmen.offen,
       stationZu: () => stationsRahmen.zu(),
